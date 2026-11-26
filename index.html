@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Add Google Fonts in the html-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bree Serif:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&display=swap" />
+
     <link rel="stylesheet" href="styles/styles.css">
     <title>Home</title>
 </head>
@@ -11,9 +15,9 @@
         <!--add skip links-->
         <nav class="skip-link">
             <ul>
-                <li><a href="#coffee-image">Skip to Why Plant Palette</a></li>
-                <li><a href="#our-offer">Skip to Featured Food</a></li>
-                <li><a href="#our-offer">Skip to Our Story</a></li>
+                <li><a href="#why-plant-palette">Skip to Why Plant Palette</a></li>
+                <li><a href="#featured-food">Skip to Featured Food</a></li>
+                <li><a href="#catering-service-options">Skip to Catering Service Options</a></li>
             </ul>
         </nav>
         <!--add main navigation-->
@@ -25,13 +29,90 @@
             </ul>
         </nav>
         <header>
-            <h1>Delicious Plant-Based Dining</h1>
+            <!--the hero section has a background, and the content is on top.-->
+            <section class="hero">
+                <h1>Delicious Plant-Based Dining</h1>
+                <p>Fresh, seasonal food made with locally sourced ingredients.</p>
+                <div class="button-container">
+                    <a href="menu.html" class="button">View Menu</a>
+                    <a href="reservation.html" class="button">Reserve a Table</a>
+                </div>
+            </section>
         </header>
         <main>
-
+            <section class="why-plant-palette" id="why-plant-palette">
+                <h2>Why Plant Palette</h2>
+                <div class="image-section">
+                    <div class="image-block">
+                        <img src="images/plant_palette_fresh_seasonal.png" alt="Fresh & Seasonal">
+                        <h3>Fresh & Seasonal</h3>
+                    </div>
+                    <div class="image-block">
+                        <img src="images/plant_palette_locally_sourced.png" alt="Locally Sourced">
+                        <h3>Locally Sourced</h3>
+                    </div>
+                    <div class="image-block">
+                        <img src="images/plant_palette_100plant_based.png" alt="100% Plant-Based">
+                        <h3>100% Plant-Based</h3>
+                    </div>
+                    <div class="image-block">
+                        <img src="images/plant_palette_sustainably_minded.png" alt="Sustainably Minded">
+                        <h3>Sustainably Minded</h3>
+                    </div>
+                </div>
+            </section>
+            <section class="future_food" id="featured-food">
+                <h2>Featured Food</h2>
+                <div>
+                    <article class="featured-food-block">
+                        <img src="images/menu_plant_palette_burger.png" alt="Plant Palette Burger">
+                        <h3>Plant Palette Burger</h3>
+                        <p>A hearty black bean and quinoa patty topped with fresh avocado, lettuce, tomato, and our house-made vegan aioli, served on a whole-grain bun. All ingredients are sourced from local farms, showcasing the best of our region’s harvest.</p>
+                    </article>
+                    <article class="featured-food-block">
+                        <img src="images/menu_creamy_cashew_alfredo_pasta.png" alt="Creamy Cashew Alfredo Pasta">
+                        <h3>Creamy Cashew Alfredo Pasta</h3>
+                        <p>Fettuccine tossed in a rich cashew cream sauce, mixed with seasonal vegetables like zucchini and spinach. Cashews are sourced from Fair Trade suppliers, and our seasonal veggies come straight from nearby farms.</p>
+                    </article>
+                    <article class="featured-food-block">
+                        <img src="images/menu_roasted_cauliflower_steak.png" alt="Roasted Cauliflower Steak">
+                        <h3>Roasted Cauliflower Steak</h3>
+                        <p>A thick slice of roasted cauliflower served with a tangy herb chimichurri, sautéed kale, and brown rice. Our cauliflower is picked fresh from local organic farms.</p>
+                    </article>
+                    <article class="featured-food-block">
+                        <img src="images/menu_coconut_water_smoothie.png" alt="Coconut Water Smoothie">
+                        <h3>Coconut Water Smoothie</h3>
+                        <p>A hydrating blend of coconut water, banana, and a hint of vanilla, made with organic ingredients sourced from local suppliers.</p>
+                    </article>
+                </div>
+            </section>
+            <section class="catering_service_options" id="catering-service-options">
+                <div>
+                    <h2>Catering Service Options</h2>
+                    <article>
+                        <h3>Drop-Off Service</h3>
+                        <p class="text-block2">Meals are delivered ready to serve, with all necessary utensils and serving dishes provided.</p>
+                    </article>
+                    <article>
+                        <h3>Full-Service Catering</h3>
+                        <p class="text-block2">Our team will stay to set up, serve, and clean up afterward, ensuring a seamless experience for your event.</p>
+                    </article>
+                    <article>
+                        <h3>Custom Menu</h3>
+                        <p class="text-block2">We are happy to accommodate dietary restrictions or preferences, ensuring all guests have delicious options available.</p>
+                    </article>
+                    <p class="text-block7">[Learn More]</p>
+                </div>
+            </section>
         </main>
         <footer>
-            
+            <div>
+                <img src="images/logo_plant_palette.png" alt="Plant Palette Logo">
+                <div class="contact">
+                    <p>hello@plantpaletterestaurant.ca</p>
+                    <p>123-456-7890</p>
+                </div>
+            </div>
             <p>&copy; 2023 Our Restaurant. All rights reserved.</p>
         </footer>
     </div>
