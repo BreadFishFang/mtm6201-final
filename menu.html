@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bree Serif:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&display=swap" />
     <title>Menu</title>
 </head>
 <body>
@@ -11,10 +15,10 @@
         <!--add skip links-->
         <nav class="skip-link">
             <ul>
-                <li><a href="#coffee-image">Skip to Appetizers</a></li>
-                <li><a href="#our-offer">Skip to Main Dishes</a></li>
-                <li><a href="#the-menu">Skip to Sides</a></li>
-                <li><a href="#aboutus">Skip to Drinks</a></li>
+                <li><a href="#appetizers">Skip to Appetizers</a></li>
+                <li><a href="#main-dishes">Skip to Main Dishes</a></li>
+                <li><a href="#sides">Skip to Sides</a></li>
+                <li><a href="#drinks">Skip to Drinks</a></li>
             </ul>
         </nav>
         <!--add main navigation-->
@@ -26,10 +30,319 @@
             </ul>
         </nav>
         <header>
-            <h1>Our Menu</h1>
+            <div class="wrapper">
+                <h1>Our Menu</h1>
+                <p>Explore our plant-based appetizers, main dishes, sides, and drinks.</p>
+            </div>
         </header>
         <main>
+            <!-- this is the menu section, add links to navigation to the sections. -->
+            <div class="section wrapper" id="all-dishes">
+            <nav class="menu-nav" aria-label="Menu categories">
+                <ul>
+                <li><a href="#all-dishes">All Dishes</a></li>
+                <li><a href="#appetizers">Appetizers</a></li>
+                <li><a href="#main-dishes">Main Dishes</a></li>
+                <li><a href="#sides">Sides</a></li>
+                <li><a href="#drinks">Drinks</a></li>
+                </ul>
+            </nav>
+            <!-- here I use bootstrap checkbox-->
+            <div class="menu-checkbox">
+                <div class="form-field">
+                    <input type="checkbox" id="checkLabel" class="check" />
+                    <label for="checkLabel">Vegan</label>
+                </div>
+                <div class="form-field">
+                    <input type="checkbox" id="checkLabel" class="check" />
+                    <label for="checkLabel">Gluten-Free</label>
+                </div>
+                <div class="form-field">
+                    <input type="checkbox" id="checkLabel" class="check" />
+                    <label for="checkLabel">Nut-Free</label>
+                </div>
+            </div>
 
+            <!-- Each menu category contains multiple cards; 
+             I used the same class for all of them to make styling easier later on.
+             The layout concept utilizes Figma's Auto Layout feature. Since the elements are already pre-arranged, 
+             it is easier to determine how to structure the layers in HTML.-->
+            <section class="menu-section" id="appetizers" aria-labelledby="appetizers-heading">
+                <h2 id="appetizers-heading">Appetizers</h2>
+                <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="images/menu_seasonal_vegetable_spring_rolls.png" alt="Seasonal Vegetable Spring Rolls" loading="lazy">
+                    <div class="card-body">
+                        <h3>Seasonal Vegetable Spring Rolls</h3>
+                        <p>Fresh, colorful vegetables and herbs wrapped in rice paper, served with a homemade peanut dipping sauce. Our vegetables are sourced from local organic farms, ensuring maximum freshness and flavor.</p>
+                        <p class="price">$9.00</p>
+                        <!-- I tried searching to see if Bootstrap v6.0 includes a "Number Stepper" feature, 
+                        but I couldn't find anything on the official Bootstrap pages. 
+                        Later, I searched on Google, and an AI provided this solution.
+                        • Use the `.form-field` container—introduced in Bootstrap v6.0—to wrap label 
+                        and input groups; this automatically handles vertical spacing and layout alignment.
+                        • Native numeric control. Directly invoke the 
+                        built-in `stepDown()` and `stepUp()` methods of 
+                        the HTML5 `<input type="number">` element. 
+                        There is no need to write custom logic for 
+                        incrementing/decrementing values ​​or validating upper and lower limits, 
+                        as the browser automatically enforces the 
+                        `min`, `max`, and `step` rules.-->
+                        <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_spicy_chickpea_hummus.png" alt="Spicy Chickpea Hummus" loading="lazy">
+                    <div class="card-body">
+                    <h3>Spicy Chickpea Hummus</h3>
+                    <p>A creamy blend of organic chickpeas, tahini, garlic, and a kick of chili flakes, served with house-baked pita chips and seasonal crudités. Chickpeas are locally sourced from our partner farm, ensuring sustainable practices.</p>
+                    <p class="price">$8.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_stuffed_mushrooms.png" alt="Stuffed Mushrooms" loading="lazy">
+                    <div class="card-body">
+                    <h3>Stuffed Mushrooms</h3>
+                    <p>Portobello mushrooms stuffed with quinoa, spinach, and local herbs, baked to perfection. These mushrooms come from a family-run farm that practices organic growing methods.</p>
+                    <p class="price">$10.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                </div>
+            </section>
+
+            <section class="menu-section" id="main-dishes" aria-labelledby="main-dishes-heading">
+                <h2 id="main-dishes-heading">Main Dishes</h2>
+                <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="images/menu_plant_palette_burger.png" alt="Plant Palette Burger" loading="lazy">
+                    <div class="card-body">
+                    <h3>Plant Palette Burger</h3>
+                    <p>A hearty black bean and quinoa patty topped with fresh avocado, lettuce, tomato, and our house-made vegan aioli, served on a whole-grain bun. All ingredients are sourced from local farms, showcasing the best of our region’s harvest.</p>
+                    <p class="price">$14.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_creamy_cashew_alfredo_pasta.png" alt="Creamy Cashew Alfredo Pasta" loading="lazy">
+                    <div class="card-body">
+                    <h3>Creamy Cashew Alfredo Pasta</h3>
+                    <p>Fettuccine tossed in a rich cashew cream sauce, mixed with seasonal vegetables like zucchini and spinach. Cashews are sourced from Fair Trade suppliers, and our seasonal veggies come straight from nearby farms.</p>
+                    <p class="price">$16.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_spicy_lentil_tacos.png" alt="Spicy Lentil Tacos" loading="lazy">
+                    <div class="card-body">
+                    <h3>Spicy Lentil Tacos</h3>
+                    <p>Soft corn tortillas filled with spiced lentils, topped with avocado salsa and pickled red onions. The lentils are sourced from organic farms, emphasizing sustainable agriculture.</p>
+                    <p class="price">$12.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_roasted_cauliflower_steak.png" alt="Roasted Cauliflower Steak" loading="lazy">
+                    <div class="card-body">
+                    <h3>Roasted Cauliflower Steak</h3>
+                    <p>A thick slice of roasted cauliflower served with a tangy herb chimichurri, sautéed kale, and brown rice. Our cauliflower is picked fresh from local organic farms.</p>
+                    <p class="price">$10.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                </div>
+            </section>
+
+            <section class="menu-section" id="sides" aria-labelledby="sides-heading">
+                <h2 id="sides-heading">Sides</h2>
+                <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="images/menu_quinoa_salad.png" alt="Quinoa Salad" loading="lazy">
+                    <div class="card-body">
+                    <h3>Quinoa Salad</h3>
+                    <p>A refreshing mix of local quinoa, cucumber, cherry tomatoes, and parsley, dressed with lemon vinaigrette.</p>
+                    <p class="price">$6.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_sweet_potato_fries.png" alt="Sweet Potato Fries" loading="lazy">
+                    <div class="card-body">
+                    <h3>Sweet Potato Fries</h3>
+                    <p>Crispy, oven-baked sweet potato fries served with a smoky chipotle mayo. Sweet potatoes are sourced from local farmers who practice regenerative agriculture.</p>
+                    <p class="price">$5.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_sautéed_seasonal_greens.png" alt="Sautéed Seasonal Greens" loading="lazy">
+                    <div class="card-body">
+                    <h3>Sautéed Seasonal Greens</h3>
+                    <p>Stir-fried greens from our local farms, lightly seasoned and tossed with garlic and olive oil for a fresh, nutritious side.</p>
+                    <p class="price">$7.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                </div>
+            </section>
+
+            <section class="menu-section" id="drinks" aria-labelledby="drinks-heading">
+                <h2 id="drinks-heading">Drinks</h2>
+                <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="images/menu_house-made_lemonade.png" alt="House-Made Lemonade" loading="lazy">
+                    <div class="card-body">
+                    <h3>House-Made Lemonade</h3>
+                    <p>Freshly squeezed lemons combined with organic cane sugar and filtered water, garnished with mint from our herb garden.</p>
+                    <p class="price">$4.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_organic_herbal_iced_tea.png" alt="Organic Herbal Iced Tea" loading="lazy">
+                    <div class="card-body">
+                    <h3>Organic Herbal Iced Tea</h3>
+                    <p>A refreshing blend of locally sourced herbs steeped and chilled for a delightful experience.</p>
+                    <p class="price">$3.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_coconut_water_smoothie.png" alt="Coconut Water Smoothie" loading="lazy">
+                    <div class="card-body">
+                    <h3>Coconut Water Smoothie</h3>
+                    <p>A hydrating blend of coconut water, banana, and a hint of vanilla, made with organic ingredients sourced from local suppliers.</p>
+                    <p class="price">$5.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_craft_local_beer.png" alt="Craft Local Beer" loading="lazy">
+                    <div class="card-body">
+                    <h3>Craft Local Beer (Selection Varies)</h3>
+                    <p>A rotating list of selected local craft beers from partners in our community, supporting local breweries.</p>
+                    <p class="price">$6.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <img src="images/menu_organic_fair-trade_coffee.png" alt="Fair-Trade Coffee" loading="lazy">
+                    <div class="card-body">
+                    <h3>Fair-Trade Coffee</h3>
+                    <p>A robust brew made from locally sourced, fair-trade beans, served hot or iced.</p>
+                    <p class="price">$3.00</p>
+                    <div class="form-field" style="max-width: 180px;">
+                            <label for="quantityInput" class="form-label"></label>
+                            <div class="input-group" >
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepDown()">−</button>
+                                <input type="number" id="quantityInput" class="form-control text-center no-spinners" value="1" min="1" max="99" step="1" aria-label="number of items" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="this.parentNode.querySelector('input').stepUp()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                </div>
+            </section>
+            </div>
         </main>
         <footer>
 

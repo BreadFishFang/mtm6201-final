@@ -54,7 +54,68 @@ table {
 /****************************************************************************************
                                     Main STYLES
 *****************************************************************************************/
+/* Shared colours and type 
+Basic styles—such as colors and fonts—have already been defined in Figma, 
+so they are pre-configured within the `:root` selector in the CSS for future use.*/
+:root {
+  --cream: #fffae8;
+  --olive: #363612;
+  --sage: #cde2a1;
+  --sand: #e0d7b7;
+  --gold: #edd38b;
+  /* try to use vw for the gutter so it scales with the viewport width, 
+  but also set a min and max value */
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --wrapper-width: 95rem;
+  --display-font: "Bree Serif", Georgia, serif;
+  --second-font: Inter, system-ui, sans-serif;
+}
 
-html{
-    font-family: 'Bree Serif';
+/* Set box-sizing to border-box for all elements, including pseudo-elements */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--olive);
+  /*600 = semi-bold weight, 1rem = 16px, var(--display-font) = "Bree Serif", Georgia, serif */
+  font: 600 1rem var(--display-font);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  /* 400 = normal weight, 1.25rem = 20px, var(--display-font) = "Bree Serif", Georgia, serif */
+  font: 400 1.25rem var(--display-font);
+}
+
+
+/*******  skip links  ********/
+.skip-link {
+  position: fixed;
+  z-index: 5;
+  inset: 0 auto auto 1rem;
+  transform: translateY(-1000px);
+  padding: .65rem 1rem;
+  background: var(--cream);
+}
+
+.skip-link:focus { transform: translateY(0px); }
+
+/*****************************************************************
+
+                    Menu Page Styles
+******************************************************************/
+
+/* I used Google Search to find a way to hide the up and down arrows on 
+the browser's native numeric input field.*/
+/* Hide the up/down arrows on the browser's native number input field */
+.no-spinners::-webkit-outer-spin-button,
+.no-spinners::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.no-spinners {
+    -moz-appearance: textfield;
 }
