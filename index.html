@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- link to the css file -->
-    <link rel="stylesheet" href="styles/styles.css">
     <!-- Add bootstrap v6.0.0-alpha.2 in the html-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <!-- Add 2 Google Fonts in the html-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bree Serif:wght@400&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&display=swap" />
+    <!-- link to the css file -->
+    <link rel="stylesheet" href="styles/styles.css">
     <title>Home</title>
 </head>
 <body>
@@ -25,10 +25,12 @@
         </nav>
         <!--add main navigation-->
         <nav class="mainnav">
-            <img src="images/logo-plant-palette_colour.svg" alt="Plant Palette Logo" class="logo">
-            <!-- use the drawer from Bootstrap -->
-            <button type="button" data-bs-toggle="drawer" data-bs-target="#drawerTop" aria-controls="drawerTop">
-                <img src="images/hamburger-menu.svg">
+            <a class="brand" href="index.html" aria-label="Plant Palette home">
+                <img src="images/logo-plant-palette_colour.svg" alt="the logo of Plant Palette" class="logo">
+            </a>
+            <!-- use the drawer from Bootstrap, add aria-label for accessibility -->
+            <button type="button" aria-label="Open navigation" aria-haspopup="dialog" data-bs-toggle="drawer" data-bs-target="#drawerTop" aria-controls="drawerTop">
+                <img src="images/hamburger-menu.svg" alt="Open menu">
                 </button>
                 <dialog class="drawer drawer-top" id="drawerTop" aria-labelledby="drawerTopLabel">
                     <div class="drawer-header">
@@ -69,19 +71,19 @@
                 <h2>Why Plant Palette</h2>
                 <div class="image-section">
                     <div class="image-block">
-                        <img src="images/plant_palette_fresh_seasonal.png" alt="Fresh & Seasonal">
+                        <img src="images/plant_palette_fresh_seasonal.png" alt="Fresh & Seasonal" loading="lazy">
                         <h3>Fresh & Seasonal</h3>
                     </div>
                     <div class="image-block">
-                        <img src="images/plant_palette_locally_sourced.png" alt="Locally Sourced">
+                        <img src="images/plant_palette_locally_sourced.png" alt="Locally Sourced" loading="lazy">
                         <h3>Locally Sourced</h3>
                     </div>
                     <div class="image-block">
-                        <img src="images/plant_palette_100plant_based.png" alt="100% Plant-Based">
+                        <img src="images/plant_palette_100plant_based.png" alt="100% Plant-Based" loading="lazy">
                         <h3>100% Plant-Based</h3>
                     </div>
                     <div class="image-block">
-                        <img src="images/plant_palette_sustainably_minded.png" alt="Sustainably Minded">
+                        <img src="images/plant_palette_sustainably_minded.png" alt="Sustainably Minded" loading="lazy">
                         <h3>Sustainably Minded</h3>
                     </div>
                 </div>
@@ -91,23 +93,31 @@
                 <div>
                     <article class="featured-food-block">
                         <img src="images/menu_plant_palette_burger.png" alt="Plant Palette Burger">
-                        <h3>Plant Palette Burger</h3>
-                        <p>A hearty black bean and quinoa patty topped with fresh avocado, lettuce, tomato, and our house-made vegan aioli, served on a whole-grain bun. All ingredients are sourced from local farms, showcasing the best of our region’s harvest.</p>
+                        <div class="featured-food-content">
+                            <h3>Plant Palette Burger</h3>
+                            <p>A hearty black bean and quinoa patty topped with fresh avocado, lettuce, tomato, and our house-made vegan aioli, served on a whole-grain bun. All ingredients are sourced from local farms, showcasing the best of our region’s harvest.</p>
+                        </div>
                     </article>
                     <article class="featured-food-block">
                         <img src="images/menu_creamy_cashew_alfredo_pasta.png" alt="Creamy Cashew Alfredo Pasta">
-                        <h3>Creamy Cashew Alfredo Pasta</h3>
-                        <p>Fettuccine tossed in a rich cashew cream sauce, mixed with seasonal vegetables like zucchini and spinach. Cashews are sourced from Fair Trade suppliers, and our seasonal veggies come straight from nearby farms.</p>
+                        <div class="featured-food-content">
+                            <h3>Creamy Cashew Alfredo Pasta</h3>
+                            <p>Fettuccine tossed in a rich cashew cream sauce, mixed with seasonal vegetables like zucchini and spinach. Cashews are sourced from Fair Trade suppliers, and our seasonal veggies come straight from nearby farms.</p>
+                        </div>
                     </article>
                     <article class="featured-food-block">
                         <img src="images/menu_roasted_cauliflower_steak.png" alt="Roasted Cauliflower Steak">
-                        <h3>Roasted Cauliflower Steak</h3>
-                        <p>A thick slice of roasted cauliflower served with a tangy herb chimichurri, sautéed kale, and brown rice. Our cauliflower is picked fresh from local organic farms.</p>
+                        <div class="featured-food-content">
+                            <h3>Roasted Cauliflower Steak</h3>
+                            <p>A thick slice of roasted cauliflower served with a tangy herb chimichurri, sautéed kale, and brown rice. Our cauliflower is picked fresh from local organic farms.</p>
+                        </div>
                     </article>
                     <article class="featured-food-block">
                         <img src="images/menu_coconut_water_smoothie.png" alt="Coconut Water Smoothie">
-                        <h3>Coconut Water Smoothie</h3>
-                        <p>A hydrating blend of coconut water, banana, and a hint of vanilla, made with organic ingredients sourced from local suppliers.</p>
+                        <div class="featured-food-content">
+                            <h3>Coconut Water Smoothie</h3>
+                            <p>A hydrating blend of coconut water, banana, and a hint of vanilla, made with organic ingredients sourced from local suppliers.</p>
+                        </div>
                     </article>
                 </div>
             </section>
@@ -133,7 +143,7 @@
 
         <footer class="site-footer" id="contact">
             <div class="wrapper footer-inner">
-                <a class="wordmark" href="index.html"><img src="images/logo-plant-palette.svg" alt="Plant Palette Logo"></a>
+                <a class="footer-logo" href="index.html"><img src="images/logo-plant-palette.svg" alt="Plant Palette Logo"></a>
                 <section id="reserve" aria-labelledby="reserve-heading">
                     <h2 id="reserve-heading">Reserve a Table</h2>
                     <address>

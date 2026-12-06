@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- link to the css file -->
-    <link rel="stylesheet" href="styles/styles.css">
     <!-- Add bootstrap v6.0.0-alpha.2 in the html-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <!-- Add 2 Google Fonts in the html-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bree Serif:wght@400&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&display=swap" />
+    <!-- link to the css file -->
+    <link rel="stylesheet" href="styles/styles.css">
     <title>about</title>
 </head>
 <body>
@@ -24,10 +24,12 @@
         </nav>
         <!--add main navigation-->
         <nav class="mainnav">
-            <img src="images/logo-plant-palette_colour.svg" alt="Plant Palette Logo" class="logo">
-            <!-- use the drawer from Bootstrap -->
-            <button type="button" data-bs-toggle="drawer" data-bs-target="#drawerTop" aria-controls="drawerTop">
-                <img src="images/hamburger-menu.svg">
+            <a class="brand" href="index.html" aria-label="Plant Palette home">
+                <img src="images/logo-plant-palette_colour.svg" alt="the logo of Plant Palette" class="logo">
+            </a>
+            <!-- use the drawer from Bootstrap, add aria-label for accessibility -->
+            <button type="button" aria-label="Open navigation" aria-haspopup="dialog" data-bs-toggle="drawer" data-bs-target="#drawerTop" aria-controls="drawerTop">
+                <img src="images/hamburger-menu.svg" alt="Open menu">
                 </button>
                 <dialog class="drawer drawer-top" id="drawerTop" aria-labelledby="drawerTopLabel">
                     <div class="drawer-header">
@@ -61,7 +63,7 @@
                 <p>We value community, sustainability, and quality food. We believe in creating an inclusive experience where everyone feels welcome and is excited to nourish themselves with plant based meals.</p>
             </div>
             </header>
-
+            
             <section class="section wrapper story" aria-labelledby="story-heading">
             <div class="story-row">
                 <div class="story-content">
@@ -113,7 +115,7 @@
         </main>
         <footer class="site-footer" id="contact">
             <div class="wrapper footer-inner">
-                <a class="wordmark" href="index.html"><img src="images/logo-plant-palette.svg" alt="Plant Palette Logo"></a>
+                <a class="footer-logo" href="index.html"><img src="images/logo-plant-palette.svg" alt="Plant Palette Logo"></a>
                 <section id="reserve" aria-labelledby="reserve-heading">
                     <h2 id="reserve-heading">Reserve a Table</h2>
                     <address>

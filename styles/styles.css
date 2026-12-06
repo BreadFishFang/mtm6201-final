@@ -63,12 +63,18 @@ so they are pre-configured within the `:root` selector in the CSS for future use
   --sage: #cde2a1;
   --sand: #e0d7b7;
   --gold: #edd38b;
+  --green: #5F8862;
+  --light-green: #CDE2A1;
+  --light-brown: #655D4B;
+  --coral-accent: #B0733B;
   /* try to use vw for the gutter so it scales with the viewport width, 
   but also set a min and max value */
   --gutter: clamp(1rem, 4vw, 3rem);
+  --section-space: clamp(2.5rem, 5vw, 5rem);
   --wrapper-width: 95rem;
-  --display-font: "Bree Serif", Georgia, serif;
-  --second-font: Inter, system-ui, sans-serif;
+  --heading-font: "Bree Serif", Georgia, serif;
+  --body-font-family: Inter, system-ui, sans-serif;
+  --body-font-weight: 600;
 }
 
 /* Set box-sizing to border-box for all elements, including pseudo-elements */
@@ -80,34 +86,101 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--olive);
-  /*600 = semi-bold weight, 1rem = 16px, var(--display-font) = "Bree Serif", Georgia, serif */
-  font: 600 1rem var(--display-font);
+  /*600 = semi-bold weight, 1rem = 16px, var(--heading-font) = "Bree Serif", Georgia, serif */
+  font: 600 1rem var(--heading-font);
 }
 
 h1, h2, h3 {
   margin: 0;
-  /* 400 = normal weight, 1.25rem = 20px, var(--display-font) = "Bree Serif", Georgia, serif */
-  font: 400 1.25rem var(--display-font);
+  /* 400 = normal weight, 1.25rem = 20px, var(--heading-font) = "Bree Serif", Georgia, serif */
+  font: 400 1.25rem var(--heading-font);
 }
 
+/* Use clamp() to make the font size responsive to the viewport width, but also set a min and max value. */
+h1 { 
+    font-size: clamp(2.75rem, 4vw, 4rem); 
+}
+h2 { 
+    font-size: clamp(2rem, 3vw, 3rem); 
+}
+h3 { 
+    font-size: clamp(1.25rem, 1.6vw, 1.65rem); 
+}
+p { 
+    margin: 0; 
+    font-family: var(--body-font-family);
+    /* 400 = normal weight */
+    font-weight: 400;
+}
+/* Set anchor tags to inherit the color of their parent element */
+a { 
+    color: inherit; 
+}
+/* Set images to display as block elements and scale to fit their container while maintaining their aspect ratio */
+img { 
+    display: block; width: 100%; height: auto; 
+}
+
+/* Accessibility: Show a visible outline when an element receives keyboard focus 
+:focus-visible means the element is focused via keyboard navigation,
+I give it a visible outline to make it visible */
+:focus-visible {
+  /* Use currentColor to set the outline color to the current text color */  
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+/* the wrapper class is used to constrain the width of the content and center it horizontally. 
+Set a max-width for the wrapper and center it horizontally. 
+calc is used to calculate the width */
+.wrapper {
+  width: min(calc(100% - 2 * var(--gutter)), var(--wrapper-width));
+  margin-inline: auto;
+}
+/* Use clamp() to make the padding responsive to the viewport width, but also set a min and max value. */
+.section {
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+/* Add a bottom margin to the h2 elements within the section and menu-section classes */
+.section h2, .menu-section h2 {
+  margin-bottom: 1.25rem;
+}
 
 /*******  skip links  ********/
-.skip-link {
-  position: fixed;
-  z-index: 5;
-  inset: 0 auto auto 1rem;
-  transform: translateY(-1000px);
-  padding: .65rem 1rem;
-  background: var(--cream);
+nav.skip-link a{
+    position: absolute;
+    /*hide the skip link*/ 
+    top:-100px;
+    left:10px;
+    background: var(--olive);
+    color: var(--cream);
+    z-index: 100;
+    padding: 1em 1em;
 }
 
-.skip-link:focus { transform: translateY(0px); }
+nav.skip-link a:focus {
+    top:0;    
+}
 
+/*************        Link STYLES        *************/
+a {
+    color: inherit;
+}
+a:hover {
+    color: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
 /*****************************************************************
 
                     Menu Page Styles
 ******************************************************************/
 
+
+/***** Hide the up/down arrows on the browser's native number input field */
 /* I used Google Search to find a way to hide the up and down arrows on 
 the browser's native numeric input field.*/
 /* Hide the up/down arrows on the browser's native number input field */
