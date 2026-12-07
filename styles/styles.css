@@ -89,7 +89,10 @@ body {
   /*600 = semi-bold weight, 1rem = 16px, var(--heading-font) = "Bree Serif", Georgia, serif */
   font: 600 1rem var(--heading-font);
 }
-
+.container{
+    /* center the wrapper horizontally */
+    margin: 0 auto;
+}
 h1, h2, h3 {
   margin: 0;
   /* 400 = normal weight, 1.25rem = 20px, var(--heading-font) = "Bree Serif", Georgia, serif */
@@ -118,7 +121,9 @@ a {
 }
 /* Set images to display as block elements and scale to fit their container while maintaining their aspect ratio */
 img { 
-    display: block; width: 100%; height: auto; 
+    display: block; 
+    width: 100%; 
+    height: auto; 
 }
 
 /* Accessibility: Show a visible outline when an element receives keyboard focus 
@@ -143,6 +148,9 @@ calc is used to calculate the width */
 /* Add a bottom margin to the h2 elements within the section and menu-section classes */
 .section h2, .menu-section h2 {
   margin-bottom: 1.25rem;
+}
+button{
+    cursor: pointer;
 }
 
 /*******  skip links  ********/
@@ -178,10 +186,15 @@ input:focus-visible {
 .mainnav {
     display: flex;
     align-items: center;
+    /* justify-content: space-between; 
+    let the elements be distributed evenly with space between them */
     justify-content: space-between;
     min-height: 4.25rem;
     gap: 1rem;
     background: var(--gold);
+    /* 1rem = 16px for the top and bottom, 
+    var(--gutter) = 1rem to 3rem depending on viewport width */
+    padding: 1rem var(--gutter);
 }
 .brand {
     display: inline-flex;
@@ -263,26 +276,257 @@ which was not enougt for my needs, so I changed it to "auto" */
     inset: var(--bs-drawer-inset) var(--bs-drawer-inset) auto;
     height: auto;
 }
+.mainnav button{
+    background: none;
+    background-color: none;
+    border: none;
+    cursor: pointer;
+}
+
+
 /*************        footer STYLES        *************/
+
 .site-footer {
     padding-block: 2rem;
     color: var(--cream);
     background: var(--olive);
 }
+.footer-logo img{
+    width: 96px;
+}
 .footer-inner {
-    display: grid;
-    gap: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Use min() to set the width of the footer-inner to the smaller of 
+    two values: 95rem or the calculated value of 100% minus twice the gutter size. 
+    This ensures that the footer content does not exceed a maximum width 
+    while also maintaining appropriate spacing on smaller screens. */
+    width: min(95rem, calc(100% - var(--gutter) * 2));
 }
-.site-footer h2 {
-    font-size: 1.55rem;
-}
-.site-footer address {
+.footer-inner section {
     display: grid;
-    gap: 0.3rem;
-    font-style: normal;
-    margin: 0.5rem 0 0;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    /* Use calc() to set the width of the section to the sum of 207px and 40px.
+    This ensures that the section has a fixed width that can accommodate its content. */
+    width: calc(207px + 40px);
+}
+.footer-inner section div{
+    width:40px;
+    grid-column: 2 /2;
+    grid-row: 1 / 3;
 }
 
+.site-footer h2 {
+    font-size: 1.5rem;
+}
+
+.site-footer address {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  text-align: right;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+.site-footer address a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer address a:hover,
+.site-footer address a:focus-visible {
+  text-decoration: underline;
+}
+.footer-icon img{
+    width: 40px;
+    max-height: 2.5rem;
+    object-fit: contain;
+}
+.site-footer p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    padding-top: 1rem;
+    line-height: 1.25;
+}
+
+/*****************************************************************
+                    Home/ menu/ about Page STYLES
+******************************************************************/
+/* Homepage */
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(23rem, 42vw, 45rem);
+    color: var(--cream);
+}
+.hero-picture,
+.hero::after {
+    position: absolute;
+    inset: 0;
+}
+.hero-picture {
+    z-index: -2;
+}
+.hero-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* .hero::after is used to create a semi-transparent overlay on top of the hero image.
+the :after pseudo-element is positioned absolutely and covers the entire hero section.*/
+.hero::after {
+    /* content: "" is used to create an empty pseudo-element that can be styled with CSS. */
+    content: "";
+    background: hsla(60, 14%, 12%, 0.65);
+    z-index: -1;
+}
+
+.hero h1 {
+    max-width: 15ch;
+}
+.hero p,
+.featured-food-content p,
+.text-block2 p {
+    margin-top: 1rem;
+}
+.button-container {
+    margin-top: 1.25rem;
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+.button {
+    /* display: inline-block allows the button to be treated as an inline element, 
+    while still allowing it to have block-level properties such as padding and margin. */
+    display: inline-block;
+    padding: 0.65rem 0.95rem;
+    color: var(--olive);
+    background: var(--gold);
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 0.45rem;
+}
+.button:hover {
+    color: var(--olive);
+    background: var(--sage);
+}
+.hero .button + .button {
+    background: var(--cream);
+}
+.hero .button:focus-visible {
+    outline-color: var(--cream);
+}
+.why-plant-palette,
+.future_food,
+.catering_service_options {
+    padding-block: var(--section-space);
+}
+.future_food {
+    padding-top: 0;
+}
+.why-plant-palette > h2,
+.future_food > h2,
+.catering_service_options h2,
+#team-heading {
+    text-align: center;
+    margin-bottom: 1.35rem;
+}
+
+.image-section,
+.future_food > div,
+.catering_service_options > div {
+    /* min(95rem, calc(100% - var(--gutter) * 2)) = the smaller of 95rem or the calculated value 
+    of 100% minus twice the gutter size. It made the container responsive. */
+    width: min(95rem, calc(100% - var(--gutter) * 2));
+    /* margin-inline: auto centers the container horizontally within its parent element. */
+    margin-inline: auto;
+}
+/* Not only the home page, but also the menu page and about page use 
+the same grid layout for their content sections. To style all the page with one css, 
+give it the same structure will be easier.*/
+.image-section,
+.future_food > div,
+.menu-grid,
+.team-grid,
+.story,
+.story-row {
+    display: grid;
+    gap: clamp(1rem, 2vw, 2rem);
+}
+.image-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: center;
+}
+.image-block img {
+    width: min(100%, 9rem);
+    /* aspect-ratio is used to maintain the aspect ratio of the image */
+    aspect-ratio: 1;
+    /* object-fit: cover makes the image cover the entire area of the container, while maintaining its aspect ratio. 
+    This means that the image will be cropped if it doesn't fit perfectly within the container. */
+    object-fit: cover;
+    /* border-radius: 50% makes the image circular */
+    border-radius: 50%;
+    background: var(--sand);
+    margin: 0 auto 0.55rem;
+}
+.featured-food-block,
+.menu-card,
+.team-grid .card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--sage);
+    border-radius: 0.8rem;
+    overflow: hidden;
+    box-shadow: 0 0.2rem 0.5rem rgb(54 54 18 / 17%);
+}
+.featured-food-block img,
+.menu-card img,
+.team-grid img,
+.story-row img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--sand);
+}
+.featured-food-content{
+    padding: clamp(0.9rem, 1.8vw, 1.4rem);
+}
+.future_food,
+.menu-card .card-body,
+.team-grid .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: clamp(0.9rem, 1.8vw, 1.4rem);
+}
+.catering_service_options > div {
+    max-width: 65rem;
+}
+.catering_service_options article {
+    padding: 1rem;
+    background: var(--sand);
+    border-radius: 0.65rem;
+}
+.catering_service_options article + article {
+    margin-top: 0.6rem;
+}
+.catering_service_options article p {
+    margin-top: 0.4rem;
+}
+.catering_service_options .button {
+    margin-top: 1rem;
+}
 
 
 /*****************************************************************
