@@ -60,13 +60,13 @@ so they are pre-configured within the `:root` selector in the CSS for future use
 :root {
   --cream: #fffae8;
   --olive: #363612;
-  --sage: #cde2a1;
+  --sage: #D1EF91;
   --sand: #e0d7b7;
   --gold: #edd38b;
   --green: #5F8862;
   --light-green: #CDE2A1;
   --light-brown: #655D4B;
-  --coral-accent: #B0733B;
+  --coral-accent: #ffa362;
   /* try to use vw for the gutter so it scales with the viewport width, 
   but also set a min and max value */
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -151,6 +151,13 @@ calc is used to calculate the width */
 }
 button{
     cursor: pointer;
+}
+svg{
+    /* fill: currentColor is used to set the fill color of the SVG to 
+    the current text color. This allows the SVG to inherit the color 
+    of its parent element. */
+    fill: currentColor;
+    color: white;
 }
 
 /*******  skip links  ********/
@@ -407,20 +414,59 @@ the :after pseudo-element is positioned absolutely and covers the entire hero se
 .button {
     /* display: inline-block allows the button to be treated as an inline element, 
     while still allowing it to have block-level properties such as padding and margin. */
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
     padding: 0.65rem 0.95rem;
     color: var(--olive);
     background: var(--gold);
-    font-weight: 900;
+    font-family: var(--body-font-family);
+    font-weight: 400;
     text-decoration: none;
     border-radius: 0.45rem;
+}
+
+.button-icon{
+    width: 1.5rem;
 }
 .button:hover {
     color: var(--olive);
     background: var(--sage);
 }
+/* .hero .button targets the buttons inside the hero section. */
+
+.hero .button {
+    background: var(--olive);
+    color: var(--cream);
+}
+.hero .button:hover {
+    background: var(--green);
+}
+.hero .button:active {
+    background: var(--coral-accent);
+}
+.hero .button:active svg, .hero .button:active span {
+    /* filter: drop-shadow() is used to add a shadow effect */
+    filter:drop-shadow(0 2px 2px hsla(0, 0%, 0%,0.6));
+}
 .hero .button + .button {
     background: var(--cream);
+    color: var(--olive);
+}
+.hero .button + .button svg{
+    fill: currentColor;
+    color: var(--green);
+}
+.hero .button + .button:hover{
+    background: var(--gold);
+}
+.hero .button + .button:active{
+    background: var(--olive);
+    color: var(--cream);
+}
+.hero .button + .button:active svg{
+    fill: currentColor;
+    color: var(--coral-accent);
 }
 .hero .button:focus-visible {
     outline-color: var(--cream);
@@ -442,7 +488,7 @@ the :after pseudo-element is positioned absolutely and covers the entire hero se
 }
 
 .image-section,
-.future_food > div,
+.featured-food-card-container,
 .catering_service_options > div {
     /* min(95rem, calc(100% - var(--gutter) * 2)) = the smaller of 95rem or the calculated value 
     of 100% minus twice the gutter size. It made the container responsive. */
@@ -454,7 +500,7 @@ the :after pseudo-element is positioned absolutely and covers the entire hero se
 the same grid layout for their content sections. To style all the page with one css, 
 give it the same structure will be easier.*/
 .image-section,
-.future_food > div,
+.featured-food-card-container,
 .menu-grid,
 .team-grid,
 .story,
@@ -463,7 +509,7 @@ give it the same structure will be easier.*/
     gap: clamp(1rem, 2vw, 2rem);
 }
 .image-section {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     text-align: center;
 }
 .image-block img {
@@ -481,13 +527,22 @@ give it the same structure will be easier.*/
 .featured-food-block,
 .menu-card,
 .team-grid .card {
-    min-width: 0;
+    min-width: 350px;
     display: flex;
     flex-direction: column;
     background: var(--sage);
     border-radius: 0.8rem;
     overflow: hidden;
     box-shadow: 0 0.2rem 0.5rem rgb(54 54 18 / 17%);
+
+}
+.featured-food-block{
+    max-width: 350px;
+    scroll-snap-align: center;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
 }
 .featured-food-block img,
 .menu-card img,
@@ -498,10 +553,11 @@ give it the same structure will be easier.*/
     object-fit: cover;
     background: var(--sand);
 }
+
 .featured-food-content{
     padding: clamp(0.9rem, 1.8vw, 1.4rem);
 }
-.future_food,
+
 .menu-card .card-body,
 .team-grid .card-body {
     display: flex;
@@ -527,7 +583,34 @@ give it the same structure will be easier.*/
 .catering_service_options .button {
     margin-top: 1rem;
 }
-
+/* Hide default scrollbars (retain scrolling functionality) */
+.featured-food-card-container{
+    display:flex;
+    overflow-x: auto;
+    /* I found this code on google search,
+    it is used to make the container scrollable horizontally and 
+    snap to the nearest child element when scrolling. */
+    scroll-snap-type: x mandatory;
+    /* scroll-behavior: smooth is used to make the scrolling smooth when 
+    the user clicks on a link or button that scrolls to a different section 
+    of the page. */
+    scroll-behavior: smooth;
+    /* -webkit-overflow-scrolling: touch is used to enable momentum scrolling on 
+    iOS devices. */
+    -webkit-overflow-scrolling: touch;
+    gap: 0.65rem;
+    /* Reserve space for a drop shadow on all four sides 
+    to prevent it from being cut off */
+    padding: 1rem 1rem;
+}
+/* Hide default scrollbars (retain scrolling functionality) */
+.featured-food-card-container::-webkit-scrollbar {
+  display: none;
+}
+.featured-food-card-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 /*****************************************************************
 
