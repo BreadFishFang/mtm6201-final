@@ -75,6 +75,11 @@ so they are pre-configured within the `:root` selector in the CSS for future use
   --heading-font: "Bree Serif", Georgia, serif;
   --body-font-family: Inter, system-ui, sans-serif;
   --body-font-weight: 600;
+  /* drop-shadow() is used to add a shadow effect.
+  drop-shadow(0 2px 2px hsla(0, 0%, 0%,0.6)
+  means the shadow is offset by 2 pixels horizontally, 4 pixels vertically, 
+  and has a blur radius of 4 pixels. The color of the shadow is black with 60% opacity. */
+  --shadow-effect:filter: drop-shadow(2px 2px 4px hsla(0, 0%, 0%,0.6));
 }
 
 /* Set box-sizing to border-box for all elements, including pseudo-elements */
@@ -288,6 +293,35 @@ which was not enougt for my needs, so I changed it to "auto" */
     background-color: none;
     border: none;
     cursor: pointer;
+}
+.nav-icon-button {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+}
+/*************        Navigation Icon STYLES        *************/
+.nav-icon-button a svg circle,
+.nav-icon-button a svg line {
+    stroke:var(--olive);
+}
+.nav-icon-button a:hover svg circle,.nav-icon-button a:hover svg line,
+.nav-icon-button a:focus-visible svg circle,
+.nav-icon-button a:focus-visible svg line{
+    stroke: var(--coral-accent);
+}
+.nav-icon-button a:active svg circle,.nav-icon-button a:active svg line,
+.nav-icon-button a:active svg circle,
+.nav-icon-button a:active svg line{
+    stroke: var(--green);
+}
+.nav-icon-button svg{
+    color: var(--olive);
+}
+.nav-icon-button svg:hover, .nav-icon-button svg:focus-visible {
+    color: var(--coral-accent)
+}
+.nav-icon-button svg:active {
+    color: var(--green);
 }
 
 
@@ -536,7 +570,7 @@ give it the same structure will be easier.*/
     box-shadow: 0 0.2rem 0.5rem rgb(54 54 18 / 17%);
 
 }
-.featured-food-block{
+.featured-food-block, .scrollable{
     max-width: 350px;
     scroll-snap-align: center;
     overflow: hidden;
@@ -584,7 +618,7 @@ give it the same structure will be easier.*/
     margin-top: 1rem;
 }
 /* Hide default scrollbars (retain scrolling functionality) */
-.featured-food-card-container{
+.featured-food-card-container, .scrollable-container{
     display:flex;
     overflow-x: auto;
     /* I found this code on google search,
@@ -602,14 +636,30 @@ give it the same structure will be easier.*/
     /* Reserve space for a drop shadow on all four sides 
     to prevent it from being cut off */
     padding: 1rem 1rem;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 /* Hide default scrollbars (retain scrolling functionality) */
-.featured-food-card-container::-webkit-scrollbar {
-  display: none;
+.featured-food-card-container::-webkit-scrollbar, .scrollable-container::-webkit-scrollbar {
+    display: none;
 }
-.featured-food-card-container {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+.catering_service_options h3{
+    color: var(--coral-accent);
+}
+.text-link{
+    color: var(--coral-accent);
+    font:500 1.2rem var(--heading-font);
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+}
+.text-link:hover{
+    color: var(--green);
+    text-decoration: underline;
+}
+.text-link:active{
+    color: var(--olive);
 }
 
 /*****************************************************************
@@ -629,4 +679,59 @@ the browser's native numeric input field.*/
 }
 .no-spinners {
     -moz-appearance: textfield;
+}
+
+/****   menu filter styles   ****/
+.menu-filter {
+    display: flex;
+    flex-direction: column;
+    padding: 0.7rem;
+    background: var(--sand);
+    border-radius: 0.6rem;
+}
+/* Let the navigation shrink inside the filter panel. */
+.menu-filter .menu-nav {
+    min-width: 0;
+}
+/* Keep all categories in one scrollable row. */
+.menu-nav .scrollable-container {
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    list-style: none;
+    overflow-x: auto;
+
+    /* Let the row stop naturally when the user swipes. */
+    scroll-snap-type: none;
+}
+.menu-nav .scrollable-container > li {
+    flex: 0 0 auto;
+}
+
+.menu-nav .menu-list {
+    display: block;
+    white-space: nowrap;
+    padding: 0.35rem 0.5rem;
+    text-decoration: none;
+}
+
+.menu-list:hover, .menu-list:focus {
+    background: var(--green);
+    color: var(--cream);
+    border-radius: 0.35rem;
+}
+.menu-checkbox{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+/* I find this in the inspect element of the checkbox in the browser.
+I use it to style the checkbox when it is checked and unchecked. */
+.check:checked{
+    background: var(--green);
+    color: var(--cream);
+}
+.check{
+    background: var(--cream);
+    border: 2px solid var(--olive);
 }

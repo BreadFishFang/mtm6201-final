@@ -29,23 +29,45 @@
                 <img src="images/logo-plant-palette_colour.svg" alt="the logo of Plant Palette" class="logo">
             </a>
             <!-- use the drawer from Bootstrap, add aria-label for accessibility -->
-            <button type="button" aria-label="Open navigation" aria-haspopup="dialog" data-bs-toggle="drawer" data-bs-target="#drawerTop" aria-controls="drawerTop">
-                <img src="images/hamburger-menu.svg" alt="Open menu">
-            </button>
+            <div class="nav-icon-button">
+                <a href="#">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="18.4054" cy="15.4054" r="10.9054" stroke-width="5"  stroke="currentColor" fill="none"/>
+                        <line x1="27.8058" y1="25.4595" x2="36" y2="33.6537" stroke-width="5" stroke-linecap="round" stroke="currentColor"/>
+                    </svg>
+                </a>
+                <a href="#">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M35 10H11.75L9.89998 4.46667C9.78817 4.13563 9.57515 3.84811 9.29103 3.64474C9.00691 3.44137 8.66606 3.33243 8.31665 3.33333H3.31665V6.66667H7.11665L13.0166 24.3833C13.2374 25.0485 13.6622 25.6272 14.2307 26.0371C14.7992 26.447 15.4825 26.6673 16.1833 26.6667H28.8333C29.5115 26.6655 30.1733 26.4574 30.7302 26.0703C31.2871 25.6831 31.7126 25.1353 31.95 24.5L36.55 12.25C36.6451 11.9988 36.6779 11.7283 36.6455 11.4617C36.6132 11.195 36.5167 10.9402 36.3644 10.719C36.212 10.4978 36.0083 10.3168 35.7706 10.1916C35.533 10.0664 35.2686 10.0007 35 10ZM16.6666 30C15.7826 30 14.9347 30.3512 14.3096 30.9763C13.6845 31.6014 13.3333 32.4493 13.3333 33.3333C13.3333 34.2174 13.6845 35.0652 14.3096 35.6904C14.9347 36.3155 15.7826 36.6667 16.6666 36.6667C17.5507 36.6667 18.3986 36.3155 19.0237 35.6904C19.6488 35.0652 20 34.2174 20 33.3333C20 32.4493 19.6488 31.6014 19.0237 30.9763C18.3986 30.3512 17.5507 30 16.6666 30ZM28.3333 30C27.4493 30 26.6014 30.3512 25.9763 30.9763C25.3512 31.6014 25 32.4493 25 33.3333C25 34.2174 25.3512 35.0652 25.9763 35.6904C26.6014 36.3155 27.4493 36.6667 28.3333 36.6667C29.2174 36.6667 30.0652 36.3155 30.6903 35.6904C31.3155 35.0652 31.6666 34.2174 31.6666 33.3333C31.6666 32.4493 31.3155 31.6014 30.6903 30.9763C30.0652 30.3512 29.2174 30 28.3333 30Z"/>
+                    </svg>
+                </a>
+                <button type="button" aria-label="Open navigation" aria-haspopup="dialog" data-bs-toggle="drawer" data-bs-target="#drawerTop" aria-controls="drawerTop">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_40002756_3883)">
+                        <path d="M0 10C0 7.34784 1.05357 4.8043 2.92893 2.92893C4.8043 1.05357 7.34784 0 10 0H30C32.6522 0 35.1957 1.05357 37.0711 2.92893C38.9464 4.8043 40 7.34784 40 10V30C40.0002 31.3133 39.7418 32.6138 39.2394 33.8272C38.737 35.0406 38.0005 36.1432 37.072 37.072C36.1432 38.0005 35.0406 38.737 33.8272 39.2394C32.6138 39.7418 31.3133 40.0002 30 40H10C7.34784 40 4.8043 38.9464 2.92893 37.0711C1.05357 35.1957 0 32.6522 0 30V10ZM28 10H12C11.4696 10 10.9609 10.2107 10.5858 10.5858C10.2107 10.9609 10 11.4696 10 12C10 12.5304 10.2107 13.0391 10.5858 13.4142C10.9609 13.7893 11.4696 14 12 14H28C28.5304 14 29.0391 13.7893 29.4142 13.4142C29.7893 13.0391 30 12.5304 30 12C30 11.4696 29.7893 10.9609 29.4142 10.5858C29.0391 10.2107 28.5304 10 28 10ZM28 18H12C11.4696 18 10.9609 18.2107 10.5858 18.5858C10.2107 18.9609 10 19.4696 10 20C10 20.5304 10.2107 21.0391 10.5858 21.4142C10.9609 21.7893 11.4696 22 12 22H28C28.5304 22 29.0391 21.7893 29.4142 21.4142C29.7893 21.0391 30 20.5304 30 20C30 19.4696 29.7893 18.9609 29.4142 18.5858C29.0391 18.2107 28.5304 18 28 18ZM12 26C11.4696 26 10.9609 26.2107 10.5858 26.5858C10.2107 26.9609 10 27.4696 10 28C10 28.5304 10.2107 29.0391 10.5858 29.4142C10.9609 29.7893 11.4696 30 12 30H28C28.5304 30 29.0391 29.7893 29.4142 29.4142C29.7893 29.0391 30 28.5304 30 28C30 27.4696 29.7893 26.9609 29.4142 26.5858C29.0391 26.2107 28.5304 26 28 26H12Z"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_40002756_3883">
+                        <rect width="40" height="40" />
+                        </clipPath>
+                        </defs>
+                    </svg>
+                </button>
                 <dialog class="drawer drawer-top" id="drawerTop" aria-labelledby="drawerTopLabel">
-                    <div class="drawer-header">
-                        <h5 class="drawer-title" id="drawerTopLabel"></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                    </div>
-                    <div class="drawer-body">
-                        <a class="menu-item" href="index.html">Home</a>
-                        <a class="menu-item" href="menu.html">Menu</a>
-                        <a class="menu-item" href="about.html">About</a>
-                        <a class="menu-item" href="#">Events & Catering</a>
-                        <a class="menu-item" href="#">Contact us</a>
-                        <a class="menu-item" href="#">Reservations</a>
-                    </div>
+                        <div class="drawer-header">
+                            <h5 class="drawer-title" id="drawerTopLabel"></h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                        </div>
+                        <div class="drawer-body">
+                            <a class="menu-item" href="index.html">Home</a>
+                            <a class="menu-item" href="menu.html">Menu</a>
+                            <a class="menu-item" href="about.html">About</a>
+                            <a class="menu-item" href="#">Events & Catering</a>
+                            <a class="menu-item" href="#">Contact us</a>
+                            <a class="menu-item" href="#">Reservations</a>
+                        </div>
                 </dialog>
+            </div>    
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="menu.html">Menu</a></li>
@@ -107,8 +129,8 @@
             </section>
             <section class="future_food" id="featured-food">
                 <h2>Featured Food</h2>
-                <div class="featured-food-card-container">
-                    <article class="featured-food-block">
+                <div class="featured-food-card-container scrollable-container">
+                    <article class="featured-food-block scrollable">
                         <img src="images/menu_plant_palette_burger.png" alt="Plant Palette Burger">
                         <div class="featured-food-content">
                             <h3>Plant Palette Burger</h3>
@@ -153,7 +175,7 @@
                         <h3>Custom Menu</h3>
                         <p class="text-block2">We are happy to accommodate dietary restrictions or preferences, ensuring all guests have delicious options available.</p>
                     </article>
-                    <p class="text-block7">[Learn More]</p>
+                    <p class="text-link">[Learn More]</p>
                 </div>
             </section>
         </main>
@@ -168,7 +190,7 @@
                         <a href="mailto:hello@plantpaletterestaurant.ca">hello@plantpaletterestaurant.ca</a>
                         <a href="tel:+11234567890">123-456-7890</a>
                     </address>
-                    <div class="footer-icon">
+                    <div class="footer-icon icon-buttons-container">
                         <a href="https://www.instagram.com"><img src="images/instagram-logo.svg" alt="instagram logo"></a>
                         <a href="https://www.facebook.com"><img src="images/facebook-logo.svg" alt="facebook logo"></a>
                     </div>
