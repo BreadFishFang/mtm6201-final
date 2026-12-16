@@ -80,9 +80,12 @@
         <header>
             <!--the hero section has a background, and the content is on top.-->
             <section class="hero">
-                <div class="hero-picture">
-                    <img class="hero-banner" src="images/hero.png" alt="A vegetarian meal that looks very appetizing.">
-                </div>
+                <!--Change the image with different size to make the responsive images.-->
+                <picture class="hero-picture">
+                    <source media="(min-width: 1728px)" srcset="images/hero.png">
+                    <source media="(min-width: 834px)" srcset="images/hero-x900.png">
+                    <img class="hero-banner" src="images/hero-400x.png" alt="A vegetarian meal that looks very appetizing.">
+                </picture>
                 <div class="wrapper section">
                     <h1>Delicious Plant-Based Dining</h1>
                     <p>Fresh, seasonal food made with locally sourced ingredients.</p>

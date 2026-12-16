@@ -79,7 +79,11 @@
         <main id="main-content" tabindex="-1">
 
             <header class="about-hero">
-            <img class="about-banner" src="images/about_community.png" alt="A scene of people dining together at a restaurant">
+            <picture>
+                <source media="(min-width: 1728px)" srcset="images/about_community.png">
+                <source media="(min-width: 834px)" srcset="images/about_community-900x.png">
+                <img class="about-banner" src="images/about_community.png" alt="A scene of people dining together at a restaurant">
+            </picture>
             <div class="wrapper section">
                 <h1>About Us</h1>
                 <p>We value community, sustainability, and quality food. We believe in creating an inclusive experience where everyone feels welcome and is excited to nourish themselves with plant based meals.</p>

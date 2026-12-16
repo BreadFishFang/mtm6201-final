@@ -61,7 +61,7 @@ so they are pre-configured within the `:root` selector in the CSS for future use
   --cream: #fffae8;
   --olive: #363612;
   --sage: #D1EF91;
-  --sand: #e0d7b7;
+  --sand: #F6E9BC;
   --gold: #edd38b;
   --green: #5F8862;
   --light-green: #CDE2A1;
@@ -80,6 +80,7 @@ so they are pre-configured within the `:root` selector in the CSS for future use
   means the shadow is offset by 2 pixels horizontally, 4 pixels vertically, 
   and has a blur radius of 4 pixels. The color of the shadow is black with 60% opacity. */
   --shadow-effect: 3px 3px 4px hsla(0, 0%, 0%,0.2);
+  --text-shadow-effect:1px 1px 2px hsla(0, 0%, 0%,0.4);
 }
 
 /* Set box-sizing to border-box for all elements, including pseudo-elements */
@@ -242,9 +243,14 @@ with a gap between the links when they are visible. */
     text-decoration: none;
 }
 .nav-links a:hover,
-.menu-item:hover {
-    background: var(--sage);
-    text-decoration: underline;
+.menu-item:hover, .nav-links a:focus, .menu-item:focus {
+    background: var(--green);
+    color: var(--cream);
+    font-weight: 500;
+}
+.menu-item:hover, .nav-links a:active, .menu-item:active {
+    background:var(--coral-accent);
+    text-shadow: var(--text-shadow-effect);
 }
 /* a[aria-current="page"] is used to indicate the current page in the navigation menu. 
 When a link has this attribute, 
@@ -465,9 +471,10 @@ the :after pseudo-element is positioned absolutely and covers the entire hero se
 .button-icon{
     width: 1.5rem;
 }
-.button:hover {
-    color: var(--olive);
+.button:hover, .button:focus-visible {
+    color: var(--cream);
     background: var(--sage);
+
 }
 /* .hero .button targets the buttons inside the hero section. */
 
@@ -475,7 +482,7 @@ the :after pseudo-element is positioned absolutely and covers the entire hero se
     background: var(--olive);
     color: var(--cream);
 }
-.hero .button:hover {
+.hero .button:hover, .hero .button:focus-visible {
     background: var(--green);
 }
 .hero .button:active {
@@ -493,7 +500,7 @@ the :after pseudo-element is positioned absolutely and covers the entire hero se
     fill: currentColor;
     color: var(--green);
 }
-.hero .button + .button:hover{
+.hero .button + .button:hover, .hero .button + .button:focus-visible{
     background: var(--gold);
 }
 .hero .button + .button:active{
@@ -644,7 +651,8 @@ give it the same structure will be easier.*/
     border-radius: 20px;
     max-width: 350px;
     margin: 0 auto;   
-    text-align: center;     
+    text-align: center;
+    box-shadow: var(--shadow-effect);  
 }
 
 .catering_service_options article + article {
@@ -693,7 +701,7 @@ give it the same structure will be easier.*/
     padding: 0.25rem 0.5rem;
     cursor: pointer;
 }
-.text-link:hover{
+.text-link:hover, .text-link:focus-visible{
     color: var(--green);
     text-decoration: underline;
 }
@@ -751,7 +759,7 @@ the browser's native numeric input field.*/
     padding: 0.35rem 0.5rem;
     text-decoration: none;
 }
-.menu-list:hover, .menu-list:focus {
+.menu-list:hover, .menu-list:focus-visible {
     background: var(--green);
     color: var(--cream);
     border-radius: 0.35rem;
@@ -830,7 +838,7 @@ p:not(.price) is used to target all paragraph elements except those with the cla
 .menu-card .card-body > .price,
 .menu-card .card-body > .form-field {
     grid-row: 3;
-    margin: 0.85rem 0 0;
+    margin: 1rem 0 0;
 }
 
 .menu-card .card-body > .price {
@@ -838,13 +846,11 @@ p:not(.price) is used to target all paragraph elements except those with the cla
     font-size: 1.25rem;
     font-weight: 700;
 }
-
 .menu-card .card-body > .form-field {
     grid-column: 2;
     justify-self: end;
     width: 5.75rem;
 }
-
 .menu-card .form-label:empty {
     display: none;
 }
@@ -852,11 +858,23 @@ p:not(.price) is used to target all paragraph elements except those with the cla
 /* Compact stepper with a light green background and white input. */
 .menu-card .input-group {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: nowrap;        
 }
 
+/* Match the size of all three segments. */
+.menu-card .input-group > .btn, .menu-card .input-group > input{
+    min-width: 0;
+    min-height: 1rem;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
 .menu-card .input-group > .btn {
     flex: 0 0 1.75rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
     padding:0 0.1rem;
     color: var(--olive);
     /* Using `color-mix()` allows me to adjust colors defined in CSS 
@@ -864,6 +882,20 @@ p:not(.price) is used to target all paragraph elements except those with the cla
     background-color: color-mix(in srgb, var(--olive) 20%, transparent);
     border-color: var(--olive);
 }
+
+.menu-card .input-group > input {
+    flex: 1 1 0;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.menu-card .input-group > .btn:hover, .menu-card .input-group > .btn:focus-visible{
+    background-color: color-mix(in srgb, var(--olive) 50%, transparent);
+}
+.menu-card .input-group > .btn:active{
+    text-shadow: var(--text-shadow-effect);
+}
+
 
 .menu-card .input-group > input {
     flex: 1 1 0;
@@ -1106,3 +1138,77 @@ p:not(.price) is used to target all paragraph elements except those with the cla
     }
 }
 
+/*****************************************************************
+                    Desktop STYLES
+******************************************************************/
+
+/* Desktop layout. The prototype is 1728px wide. */
+@media (min-width: 1728px) {
+
+    /* Nav */
+    .mainnav {
+        min-height: 6rem;
+        padding-inline: max(var(--gutter), calc((100% - var(--wrapper-width)) / 2));
+    }
+    .mainnav > .nav-links {
+        display: flex;
+        margin-inline-start: auto;
+        order: 1;
+    }
+    .mainnav > .nav-icon-button {
+        order: 2;
+    }
+    .mainnav .nav-icon-button > [data-bs-toggle="drawer"] {
+        display: none;
+    }
+    /* Home: two columns of cards with the image beside the text. */
+    .featured-food-card-container .featured-food-block {
+        display: grid;
+        grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    }
+    .featured-food-block img {
+        height: 100%;
+        min-height: 16rem;
+        aspect-ratio: auto;
+    }
+    .featured-food-content {
+        align-self: center;
+    }
+    /* Menu: filters share a row and dish cards use three columns. */
+    .menu-filter {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-inline: 1rem;
+    }
+    .menu-checkbox {
+        flex-shrink: 0;
+        gap: 0.8rem;
+    }
+
+    .mainnav + header > .wrapper,
+    #all-dishes > .menu-section {
+        padding-inline-start: clamp(1.25rem, 6vw, 7.5rem);
+    }
+    .menu-section {
+        max-width: none;
+    }
+    .menu-section > h2 {
+        text-align: left;
+    }
+    .menu-grid {
+        max-width: 65rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /****** About ******/
+    .story-row img {
+        aspect-ratio: 5 / 4;
+    }
+    .team-grid {
+        max-width: 69rem;
+        margin-inline: auto;
+    }
+    .footer-inner section .footer-icon {
+        flex-direction: row;
+    }
+}
