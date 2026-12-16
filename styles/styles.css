@@ -79,7 +79,7 @@ so they are pre-configured within the `:root` selector in the CSS for future use
   drop-shadow(0 2px 2px hsla(0, 0%, 0%,0.6)
   means the shadow is offset by 2 pixels horizontally, 4 pixels vertically, 
   and has a blur radius of 4 pixels. The color of the shadow is black with 60% opacity. */
-  --shadow-effect:filter: drop-shadow(2px 2px 4px hsla(0, 0%, 0%,0.6));
+  --shadow-effect: 3px 3px 4px hsla(0, 0%, 0%,0.2);
 }
 
 /* Set box-sizing to border-box for all elements, including pseudo-elements */
@@ -112,7 +112,7 @@ h2 {
     font-size: clamp(2rem, 3vw, 3rem); 
 }
 h3 { 
-    font-size: clamp(1.25rem, 1.6vw, 1.65rem); 
+    font-size: clamp(1.2rem, 1.6vw, 1.65rem); 
 }
 p { 
     margin: 0; 
@@ -352,6 +352,7 @@ which was not enougt for my needs, so I changed it to "auto" */
     /* Use calc() to set the width of the section to the sum of 207px and 40px.
     This ensures that the section has a fixed width that can accommodate its content. */
     width: calc(207px + 40px);
+    gap:5px;
 }
 .footer-inner section div{
     width:40px;
@@ -400,7 +401,7 @@ which was not enougt for my needs, so I changed it to "auto" */
 /*****************************************************************
                     Home/ menu/ about Page STYLES
 ******************************************************************/
-/* Homepage */
+/*******************              Homepage          **************/
 .hero {
     position: relative;
     isolation: isolate;
@@ -421,6 +422,7 @@ which was not enougt for my needs, so I changed it to "auto" */
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 70%;
 }
 /* .hero::after is used to create a semi-transparent overlay on top of the hero image.
 the :after pseudo-element is positioned absolutely and covers the entire hero section.*/
@@ -546,7 +548,7 @@ give it the same structure will be easier.*/
     grid-template-columns: repeat(4, minmax(0, 1fr));
     text-align: center;
 }
-.image-block img {
+.image-container {
     width: min(100%, 9rem);
     /* aspect-ratio is used to maintain the aspect ratio of the image */
     aspect-ratio: 1;
@@ -555,8 +557,41 @@ give it the same structure will be easier.*/
     object-fit: cover;
     /* border-radius: 50% makes the image circular */
     border-radius: 50%;
+    overflow: hidden;
     background: var(--sand);
     margin: 0 auto 0.55rem;
+}
+.image-container > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    /* use transform to change each image position and size.
+    add the var to make it easier to style it in each child.*/
+    transform: translate(var(--photo-x, 0%), var(--photo-y, 0%))
+               scale(var(--photo-zoom, 1));
+}
+.why-plant-palette .image-block:nth-child(1) {
+    --photo-zoom: 1.8;
+    --photo-x: 18%;  
+    --photo-y: 0%;  
+}
+.why-plant-palette .image-block:nth-child(2){ 
+    --photo-zoom: 1;
+    --photo-x: 0%;  
+    --photo-y: 0%;
+}
+.why-plant-palette .image-block:nth-child(3) {
+    --photo-zoom: 1.15;
+    --photo-x: -5%;  
+    --photo-y: 0%;
+}
+.why-plant-palette .image-block:nth-child(4) {
+    --photo-zoom: 1.2;
+    --photo-x: -5%;  
+    --photo-y: 5%;
 }
 .featured-food-block,
 .menu-card,
@@ -565,9 +600,9 @@ give it the same structure will be easier.*/
     display: flex;
     flex-direction: column;
     background: var(--sage);
-    border-radius: 0.8rem;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 0.2rem 0.5rem rgb(54 54 18 / 17%);
+    box-shadow: var(--shadow-effect);
 
 }
 .featured-food-block, .scrollable{
@@ -603,16 +638,20 @@ give it the same structure will be easier.*/
 .catering_service_options > div {
     max-width: 65rem;
 }
-.catering_service_options article {
-    padding: 1rem;
+.sand-content-box {
+    padding: 2rem;
     background: var(--sand);
-    border-radius: 0.65rem;
+    border-radius: 20px;
+    max-width: 350px;
+    margin: 0 auto;   
+    text-align: center;     
 }
+
 .catering_service_options article + article {
-    margin-top: 0.6rem;
+    margin-top: 1.8rem;
 }
 .catering_service_options article p {
-    margin-top: 0.4rem;
+    margin-top: 1rem;
 }
 .catering_service_options .button {
     margin-top: 1rem;
@@ -688,6 +727,7 @@ the browser's native numeric input field.*/
     padding: 0.7rem;
     background: var(--sand);
     border-radius: 0.6rem;
+    box-shadow: var(--shadow-effect);
 }
 /* Let the navigation shrink inside the filter panel. */
 .menu-filter .menu-nav {
@@ -697,24 +737,20 @@ the browser's native numeric input field.*/
 .menu-nav .scrollable-container {
     flex-wrap: nowrap;
     margin: 0;
-    padding: 0.5rem 0.75rem;
     list-style: none;
     overflow-x: auto;
-
     /* Let the row stop naturally when the user swipes. */
     scroll-snap-type: none;
 }
 .menu-nav .scrollable-container > li {
     flex: 0 0 auto;
 }
-
 .menu-nav .menu-list {
     display: block;
     white-space: nowrap;
     padding: 0.35rem 0.5rem;
     text-decoration: none;
 }
-
 .menu-list:hover, .menu-list:focus {
     background: var(--green);
     color: var(--cream);
@@ -735,3 +771,338 @@ I use it to style the checkbox when it is checked and unchecked. */
     background: var(--cream);
     border: 2px solid var(--olive);
 }
+
+
+/*********   menu card styles   *********/
+
+/* Center the category heading. */
+.menu-section > h2 {
+    text-align: center;
+}
+/* Let menu cards fit narrow screens. */
+.menu-card {
+    min-width: 0;
+}
+/* Keep food photos at a consistent ratio. */
+.menu-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}
+.menu-card > .card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    padding: 0.85rem 0.9rem 1rem;
+}
+/* Title and description span both columns. 
+p:not(.price) is used to target all paragraph elements except those with the class "price". */
+.menu-card .card-body > h3,
+.menu-card .card-body > p:not(.price) {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.menu-card .card-body > h3 {
+    font-size: 1.4rem;
+    line-height: 1.2;
+}
+
+.menu-card .card-body > p:not(.price) {
+    overflow: hidden;
+    white-space: normal;
+    /* -webkit-box is a CSS property that allows you to create a flexible box layout. 
+    It is a proprietary extension of the CSS Flexible Box Layout Module, 
+    which is not yet a standard feature of CSS. It is used to create a 
+    multi-line text truncation effect, where the text is displayed in a 
+    limited number of lines and any overflow is hidden. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    /* set the maximum number of lines to display before truncating the text. */
+    -webkit-line-clamp: 3;
+    line-height: 1.4em;
+    min-height: 4.2em; 
+}
+
+/* Price on the left, quantity on the right. */
+.menu-card .card-body > .price,
+.menu-card .card-body > .form-field {
+    grid-row: 3;
+    margin: 0.85rem 0 0;
+}
+
+.menu-card .card-body > .price {
+    grid-column: 1;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.menu-card .card-body > .form-field {
+    grid-column: 2;
+    justify-self: end;
+    width: 5.75rem;
+}
+
+.menu-card .form-label:empty {
+    display: none;
+}
+
+/* Compact stepper with a light green background and white input. */
+.menu-card .input-group {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.menu-card .input-group > .btn {
+    flex: 0 0 1.75rem;
+    padding:0 0.1rem;
+    color: var(--olive);
+    /* Using `color-mix()` allows me to adjust colors defined in CSS 
+    variables by blending them with a semi-transparent background color. */
+    background-color: color-mix(in srgb, var(--olive) 20%, transparent);
+    border-color: var(--olive);
+}
+
+.menu-card .input-group > input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    padding: 0.15rem;
+    color: var(--olive);
+    background-color: #fff;
+    border-color: var(--olive);
+}
+
+
+/*******************              About page          **************/
+
+.story-row img{
+    border-radius: 20px;
+    box-shadow: var(--shadow-effect);
+}
+.card-body{
+    color: var(--olive);
+}
+.card-body p{
+    font-weight: 500;
+}
+/* Keep all team photo frames the same proportion. */
+.team-grid .team-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.team-grid .team-photo > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: var(--about-photo-position, 50% 50%);
+    transform: translate(var(--team-x, 0%), var(--team-y, 0%)) scale(var(--team-zoom, 1));
+}
+
+/* Tom: zoom in and bring him from the right toward the center. */
+.team-grid > .card:nth-child(1) {
+    --team-zoom: 2;
+    --team-x: -40%;
+    --team-y: 50%;
+}
+
+/* Alex: crop out more of the whiteboard on the left. */
+.team-grid > .card:nth-child(2) {
+    --team-zoom: 1.7;
+    --team-x: -30%;
+    --team-y: 25%;
+}
+
+/* Lisa: tighten the framing around her face and shoulders. */
+.team-grid > .card:nth-child(3) {
+    --team-zoom: 1.8;
+    --team-x: -15%;
+    --team-y: 25%;
+}
+
+
+/*****************************************************************
+                    Tablet STYLES
+******************************************************************/
+
+/* Tablet layout. The screen is 834px wide. */
+@media (min-width: 834px) {
+    /* Let the navbar, hero and footer span the viewport. */
+    body > .container {
+        width: 100%;
+        max-width: none;
+        padding-inline: 0;
+    }
+    .mainnav {
+        min-height: 5rem;
+        padding-block: 0.75rem;
+    }
+    .nav-icon-button {
+        gap: 0.5rem;
+    }
+    .nav-icon-button > a svg,
+    .nav-icon-button > button svg {
+        display: block;
+        width: 2rem;
+        height: 2rem;
+    }
+
+    /* Home */
+    .hero {
+        min-height: clamp(20rem, 40vw, 44rem);
+    }
+    .hero p {
+        max-width: 28ch;
+    }
+    .featured-food-card-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        padding: 0;
+        /* don't need to hide the overflow, so I chang it back to visible. */
+        overflow: visible;
+        /* only mobile need scroll, so turn it off here. */
+        scroll-snap-type: none;
+    }
+    .featured-food-card-container .featured-food-block {
+        min-width: 0;
+        max-width: none;
+    }
+    .catering_service_options .sand-content-box {
+        max-width: none;
+        /* bring the align-items back to left side. */
+        text-align: left;
+    }
+    .catering_service_options article {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+        gap: 1.25rem;
+    }
+    .catering_service_options article p {
+        margin-top: 0;
+    }
+
+    .catering_service_options .text-link {
+        margin-top: 0.65rem;
+    }
+
+    /* Menu */
+    .mainnav + header > .wrapper {
+        padding-block: 2.5rem 0;
+    }
+    #all-dishes {
+        padding-top: 1.25rem;
+    }
+    .menu-filter {
+        gap: 0.45rem;
+    }
+    .menu-section {
+        max-width: 43rem;
+        margin: 2.25rem auto 0;
+    }
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .menu-card > .card-body {
+        grid-template-rows: auto 1fr auto;
+        align-items: start;
+    }
+    .menu-card .card-body > .price,
+    .menu-card .card-body > .form-field {
+        align-self: end;
+    }
+
+    /* About */
+    .about-banner {
+        width: 100%;
+        object-fit: cover;
+    }
+    .about-hero h1 {
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    .about-hero > .section {
+        padding-bottom: 1.5rem;
+    }
+    .story {
+        padding-top: 0;
+    }
+    .story-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+    .story-row:first-child > img {
+        grid-area: 1 / 1;
+    }
+    .story-row img {
+        aspect-ratio: 4 / 5;
+    }
+    .story-content h2 {
+        text-align: center;
+    }
+    .story-content p + p {
+        margin-top: 0.75rem;
+    }
+    .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .team-grid .card {
+        min-width: 0;
+    }
+    /* About page: crop each photo within its existing frame. */
+    .section.wrapper.story .story-row > img,
+    .team-grid .card > img {
+        object-fit: cover;
+        object-position: var(--about-photo-position, 50% 50%);
+    }
+    /* Our Story: salad photo */
+    .story .story-row:nth-child(1) {
+        --about-photo-position: 50% 60%;
+    }
+
+    /* Our Story: local farmer photo */
+    .story .story-row:nth-child(2) {
+        --about-photo-position: 20% 20%;
+    }
+
+    
+
+    /* Footer */
+    .site-footer {
+        padding-block: 1rem;
+    }
+    .footer-inner section {
+        width: auto;
+        grid-template-columns: auto auto;
+        grid-template-rows: auto;
+        align-items: center;
+        column-gap: 0.75rem;
+    }
+    #reserve-heading {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .footer-inner section .footer-icon {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        width: auto;
+    }
+    .footer-icon img {
+        width: 1.25rem;
+    }
+}
+
