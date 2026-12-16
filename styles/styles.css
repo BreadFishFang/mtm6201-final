@@ -77,8 +77,10 @@ so they are pre-configured within the `:root` selector in the CSS for future use
   --body-font-weight: 600;
   /* drop-shadow() is used to add a shadow effect.
   drop-shadow(0 2px 2px hsla(0, 0%, 0%,0.6)
-  means the shadow is offset by 2 pixels horizontally, 4 pixels vertically, 
-  and has a blur radius of 4 pixels. The color of the shadow is black with 60% opacity. */
+  means the shadow is offset by 2 pixels horizontally, 2 pixels vertically, 
+  and has a blur radius of 4 pixels. The color of the shadow is black with 60% opacity. 
+  for the root, it only need "0 2px 2px hsla(0, 0%, 0%,0.6)" part. 
+  Simply modify the values ​​here to quickly update the overall visual design. :D */
   --shadow-effect: 3px 3px 4px hsla(0, 0%, 0%,0.2);
   --text-shadow-effect:1px 1px 2px hsla(0, 0%, 0%,0.4);
 }
@@ -454,8 +456,6 @@ the :after pseudo-element is positioned absolutely and covers the entire hero se
     flex-wrap: wrap;
 }
 .button {
-    /* display: inline-block allows the button to be treated as an inline element, 
-    while still allowing it to have block-level properties such as padding and margin. */
     display: flex;
     align-items: center;
     gap: 0.35rem;
@@ -476,8 +476,8 @@ the :after pseudo-element is positioned absolutely and covers the entire hero se
     background: var(--sage);
 
 }
-/* .hero .button targets the buttons inside the hero section. */
 
+/* .hero .button targets the buttons inside the hero section. */
 .hero .button {
     background: var(--olive);
     color: var(--cream);
@@ -985,7 +985,7 @@ p:not(.price) is used to target all paragraph elements except those with the cla
         height: 2rem;
     }
 
-    /* Home */
+    /****** Home ******/
     .hero {
         min-height: clamp(20rem, 40vw, 44rem);
     }
@@ -1024,7 +1024,7 @@ p:not(.price) is used to target all paragraph elements except those with the cla
         margin-top: 0.65rem;
     }
 
-    /* Menu */
+    /****** Menu ******/
     .mainnav + header > .wrapper {
         padding-block: 2.5rem 0;
     }
@@ -1050,7 +1050,7 @@ p:not(.price) is used to target all paragraph elements except those with the cla
         align-self: end;
     }
 
-    /* About */
+    /****** About ******/
     .about-banner {
         width: 100%;
         object-fit: cover;
@@ -1105,7 +1105,7 @@ p:not(.price) is used to target all paragraph elements except those with the cla
 
     
 
-    /* Footer */
+    /****** Footer ******/
     .site-footer {
         padding-block: 1rem;
     }
@@ -1145,7 +1145,7 @@ p:not(.price) is used to target all paragraph elements except those with the cla
 /* Desktop layout. The prototype is 1728px wide. */
 @media (min-width: 1728px) {
 
-    /* Nav */
+    /****** Nav ******/
     .mainnav {
         min-height: 6rem;
         padding-inline: max(var(--gutter), calc((100% - var(--wrapper-width)) / 2));
